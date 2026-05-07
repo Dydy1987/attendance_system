@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Mark Attendance{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Mark Attendance</h1>
+    <p>Enter your matric number and device token to record your attendance for today.</p>
+</div>
+
+<div class="ip-status">
+    <span class="ip-label">Detected IP:</span>
+    <strong>{{ client_ip }}</strong>
+    <a href="{{ url_for('detect_ip') }}" class="ip-link">Details</a>
+</div>
+
+<div class="form-card">
+    <form method="POST" action="{{ url_for('mark_attendance') }}" novalidate>
+        <div class="form-group">
+            <label for="matric_number">Matric Number <span class="required">*</span></label>
+            <input type="text" id="matric_number" name="matric_number"
+                   placeholder="e.g. CSC/2021/001" required autofocus>
+        </div>
+
+        <div class="form-group">
+            <label for="device_token">Device Token <span class="required">*</span></label>
+            <input type="text" id="device_token" name="device_token"
+                   placeholder="Paste your UUID device token here" required>
+            <small>The token you received when you registered.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="course_code">Course Code <span class="required">*</span></label>
+            <select id="course_code" name="course_code" required>
+                <option value="">-- Select a course --</option>
+                {% for c in courses %}
+                    <option value="{{ c.course_code }}">
+                        {{ c.course_code }} — {{ c.course_title }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-success btn-full">Mark My Attendance</button>
+    </form>
+</div>
+
+<div class="info-box">
+    <strong>Checklist before submitting:</strong>
+    <ul>
+        <li>You are connected to the <strong>classroom Wi-Fi</strong></li>
+        <li>Your detected IP is a local address (e.g. 192.168.x.x)</li>
+        <li>You have your device token ready</li>
+        <li>The class session is currently in progress</li>
+    </ul>
+</div>
+{% endblock %}

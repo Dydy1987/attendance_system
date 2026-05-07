@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Detect My IP{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>🔍 Your Network Information</h1>
+    <p>This page shows the IP address the server has detected for your device.</p>
+</div>
+
+<div class="ip-card">
+    <div class="ip-display">
+        <p class="ip-label">Detected IP Address</p>
+        <p class="ip-big">{{ client_ip }}</p>
+    </div>
+
+    <div class="ip-info">
+        <h3>What does this mean?</h3>
+        <p>
+            When you mark attendance, the system checks whether this IP address
+            falls within the approved classroom network range (e.g. <code>192.168.1.0/24</code>).
+            If your IP starts with <strong>192.168.x.x</strong> or <strong>10.x.x.x</strong>,
+            you are likely on a private/local network — which is what the classroom Wi-Fi provides.
+        </p>
+
+        <table class="info-table">
+            <tr>
+                <th>Your IP</th>
+                <td class="mono">{{ client_ip }}</td>
+            </tr>
+            <tr>
+                <th>IP Type</th>
+                <td>
+                    {% set parts = client_ip.split('.') %}
+                    {% if client_ip == '127.0.0.1' %}
+                        Loopback (localhost — development only)
+                    {% elif parts[0] in ['192', '10', '172'] %}
+                        Private / local network (classroom Wi-Fi range ✅)
+                    {% else %}
+                        Public or other address ⚠️
+                    {% endif %}
+                </td>
+            </tr>
+            <tr>
+                <th>Allowed Network</th>
+                <td>Depends on your enrolled course configuration</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="info-box">
+    <strong>Troubleshooting:</strong>
+    <ul>
+        <li>If your IP does not start with <code>192.168</code> or <code>10.</code>, you may not be on the classroom Wi-Fi.</li>
+        <li>Try disconnecting from mobile data or VPN and reconnecting to the classroom Wi-Fi.</li>
+        <li>If the problem persists, ask your lecturer to check the allowed network configuration.</li>
+    </ul>
+</div>
+
+<div class="action-row">
+    <a href="{{ url_for('mark_attendance') }}" class="btn btn-success">Mark Attendance</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline">Back to Home</a>
+</div>
+{% endblock %}

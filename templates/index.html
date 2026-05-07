@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>IP-Based Cloud Attendance System</h1>
+    <p class="hero-sub">Connect to the classroom Wi-Fi, register once, then mark your attendance every session.</p>
+    <div class="hero-ip">
+        Your current IP: <strong>{{ client_ip }}</strong>
+    </div>
+</div>
+
+<div class="card-grid">
+    <div class="card">
+        <div class="card-icon">📝</div>
+        <h2>First Time?</h2>
+        <p>Register your details and device once at the start of the course.</p>
+        <a href="{{ url_for('register') }}" class="btn btn-primary">Register Now</a>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">✅</div>
+        <h2>Mark Attendance</h2>
+        <p>Already registered? Submit your matric number and device token to mark attendance.</p>
+        <a href="{{ url_for('mark_attendance') }}" class="btn btn-success">Mark Attendance</a>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🔍</div>
+        <h2>Check Your IP</h2>
+        <p>See what IP address the system detects for your device on this network.</p>
+        <a href="{{ url_for('detect_ip') }}" class="btn btn-secondary">Check IP</a>
+    </div>
+
+    <div class="card">
+        <div class="card-icon">🔐</div>
+        <h2>Admin Portal</h2>
+        <p>Lecturers and administrators can view records, filter, and export reports.</p>
+        <a href="{{ url_for('login') }}" class="btn btn-outline">Admin Login</a>
+    </div>
+</div>
+
+<div class="info-box">
+    <h3>How It Works</h3>
+    <ol>
+        <li>Connect your device to the <strong>classroom Wi-Fi</strong>.</li>
+        <li><strong>Register once</strong> with your name, matric number, department, and course code.</li>
+        <li>Save your <strong>device token</strong> — you will need it every session.</li>
+        <li>At each class, visit <em>Mark Attendance</em> and submit your details.</li>
+        <li>The system verifies your network, device token, and class time automatically.</li>
+    </ol>
+</div>
+{% endblock %}

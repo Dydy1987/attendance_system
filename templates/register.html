@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Student Registration</h1>
+    <p>Complete this form once to register your device for attendance tracking.</p>
+</div>
+
+<div class="form-card">
+    <form method="POST" action="{{ url_for('register') }}" novalidate>
+        <div class="form-group">
+            <label for="full_name">Full Name <span class="required">*</span></label>
+            <input type="text" id="full_name" name="full_name"
+                   value="{{ form.get('full_name', '') }}"
+                   placeholder="e.g. Jane Adeyemi" required>
+        </div>
+
+        <div class="form-group">
+            <label for="matric_number">Matric Number <span class="required">*</span></label>
+            <input type="text" id="matric_number" name="matric_number"
+                   value="{{ form.get('matric_number', '') }}"
+                   placeholder="e.g. CSC/2021/001" required>
+        </div>
+
+        <div class="form-group">
+            <label for="department">Department <span class="required">*</span></label>
+            <input type="text" id="department" name="department"
+                   value="{{ form.get('department', '') }}"
+                   placeholder="e.g. Computer Science" required>
+        </div>
+
+        <div class="form-group">
+            <label for="course_code">Course Code <span class="required">*</span></label>
+            <select id="course_code" name="course_code" required>
+                <option value="">-- Select a course --</option>
+                {% for c in courses %}
+                    <option value="{{ c.course_code }}"
+                        {% if form.get('course_code') == c.course_code %}selected{% endif %}>
+                        {{ c.course_code }} — {{ c.course_title }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address <span class="optional">(optional)</span></label>
+            <input type="email" id="email" name="email"
+                   value="{{ form.get('email', '') }}"
+                   placeholder="e.g. jane@university.edu">
+        </div>
+
+        <div class="form-notice">
+            <strong>Note:</strong> After registration you will receive a <em>device token</em>.
+            Keep it safe — you will need it every time you mark attendance.
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Register</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>📊 Admin Dashboard</h1>
+    <p>Welcome, <strong>{{ session.admin_username }}</strong>. Overview for today: {{ today }}</p>
+</div>
+
+<!-- Stats cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_students }}</div>
+        <div class="stat-label">Registered Students</div>
+    </div>
+    <div class="stat-card stat-green">
+        <div class="stat-number">{{ today_attendance }}</div>
+        <div class="stat-label">Attendance Today</div>
+    </div>
+    <div class="stat-card stat-blue">
+        <div class="stat-number">{{ total_attendance }}</div>
+        <div class="stat-label">Total Records</div>
+    </div>
+    <div class="stat-card stat-purple">
+        <div class="stat-number">{{ total_courses }}</div>
+        <div class="stat-label">Active Courses</div>
+    </div>
+</div>
+
+<!-- Quick links -->
+<div class="admin-links">
+    <a href="{{ url_for('students') }}" class="btn btn-outline">👥 View Students</a>
+    <a href="{{ url_for('attendance') }}" class="btn btn-outline">📋 View Attendance</a>
+    <a href="{{ url_for('export_attendance') }}" class="btn btn-secondary">⬇️ Export CSV</a>
+</div>
+
+<!-- Recent attendance -->
+<div class="section-header">
+    <h2>Recent Attendance Records</h2>
+</div>
+
+{% if recent %}
+<div class="table-wrapper">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Student</th>
+                <th>Matric No.</th>
+                <th>Course</th>
+                <th>IP Address</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in recent %}
+            <tr>
+                <td>{{ r.attendance_date }}</td>
+                <td>{{ r.time_in }}</td>
+                <td>{{ r.full_name }}</td>
+                <td class="mono">{{ r.matric_number }}</td>
+                <td><span class="badge">{{ r.course_code }}</span></td>
+                <td class="mono">{{ r.ip_address }}</td>
+                <td><span class="status status-{{ r.status }}">{{ r.status }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">No attendance records yet.</div>
+{% endif %}
+{% endblock %}

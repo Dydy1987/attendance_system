@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Registration Successful{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>✅ Registration Successful</h1>
+</div>
+
+<div class="success-card">
+    <p>Welcome, <strong>{{ full_name }}</strong>! Your device has been registered.</p>
+
+    <div class="token-box">
+        <p class="token-label">Your Device Token</p>
+        <p class="token-value">{{ device_token }}</p>
+        <p class="token-hint">⚠️ Save this token. You will need it every session to mark attendance.</p>
+    </div>
+
+    <table class="info-table">
+        <tr><th>Full Name</th><td>{{ full_name }}</td></tr>
+        <tr><th>Matric Number</th><td>{{ matric }}</td></tr>
+        <tr><th>Device Token</th><td class="mono">{{ device_token }}</td></tr>
+    </table>
+
+    <div class="action-row">
+        <a href="{{ url_for('mark_attendance') }}" class="btn btn-success">Mark Attendance Now</a>
+        <a href="{{ url_for('index') }}" class="btn btn-outline">Back to Home</a>
+    </div>
+</div>
+{% endblock %}

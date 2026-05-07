@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>👥 Registered Students</h1>
+    <p>{{ students|length }} student(s) found.</p>
+</div>
+
+<div class="filter-bar">
+    <form method="GET" action="{{ url_for('students') }}">
+        <input type="text" name="q" value="{{ search }}" placeholder="Search by name or matric number…">
+        <button type="submit" class="btn btn-primary">Search</button>
+        {% if search %}
+            <a href="{{ url_for('students') }}" class="btn btn-outline">Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+{% if students %}
+<div class="table-wrapper">
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Full Name</th>
+                <th>Matric No.</th>
+                <th>Department</th>
+                <th>Course</th>
+                <th>Email</th>
+                <th>Registered</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for s in students %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ s.full_name }}</td>
+                <td class="mono">{{ s.matric_number }}</td>
+                <td>{{ s.department }}</td>
+                <td><span class="badge">{{ s.course_code }}</span></td>
+                <td>{{ s.email or '—' }}</td>
+                <td>{{ s.created_at[:10] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    {% if search %}No students match "{{ search }}".{% else %}No students registered yet.{% endif %}
+</div>
+{% endif %}
+
+<div class="action-row">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-outline">← Back to Dashboard</a>
+</div>
+{% endblock %}
